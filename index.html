@@ -29,6 +29,10 @@ button,input,select{font:inherit;color:inherit}
 #load b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
 #side{position:fixed;left:14px;top:14px;bottom:14px;width:330px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;z-index:3;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #side header{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+#grab{display:none;justify-content:center;align-items:center;width:100%;height:26px;flex:none;border:0;background:none;cursor:grab;touch-action:none;padding:0}
+#grab span{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
+#grab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#mini{display:none;font-size:13px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #side h1{margin:0;font-size:22px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
 #side h1 i{font-style:normal;color:var(--red)}
 #side header p{margin:6px 0 0;color:var(--mute);font-size:13px}
@@ -70,13 +74,16 @@ button,input,select{font:inherit;color:inherit}
 #hint{position:fixed;left:calc(50% + 172px);bottom:76px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;z-index:2;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .note{color:var(--mute);font-size:12px;padding:10px 18px 14px;border-top:1px solid var(--line)}
 @media (max-width:700px){
- #side{left:0;right:0;bottom:0;top:auto;width:auto;height:46vh;border-radius:16px 16px 0 0}
+ #side{left:0;right:0;bottom:0;top:auto;width:auto;height:var(--sheet,46vh);border-radius:16px 16px 0 0;transition:height .25s ease}
+ #side.drag{transition:none}
+ #grab{display:flex}
+ #mini{display:block}
  #side header{padding:12px 16px 8px}#side h1{font-size:18px}#side header p{display:none}
  #card{padding:10px 16px 12px;flex:1;max-height:none}#card p{display:none}
- #ctl{left:10px;right:10px;bottom:calc(46vh + 10px);max-width:none;justify-content:flex-start}
+ #ctl{left:10px;right:10px;bottom:calc(var(--sheet,46vh) + 10px);transition:bottom .25s ease;max-width:none;justify-content:flex-start}
  #ctl .btn{min-height:40px;padding:0 11px;font-size:13px}
  #hud{top:10px;right:10px;padding:6px 10px}#tower{display:none}
- #hint{left:50%;bottom:calc(46vh + 110px);white-space:normal;text-align:center;width:max-content;max-width:90vw}
+ #hint{left:50%;bottom:calc(var(--sheet,46vh) + 110px);white-space:normal;text-align:center;width:max-content;max-width:90vw}
  .note{display:none}
  #list{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px}
  .grp,.chips{display:contents}.grp h3{display:none}.chip{flex:none}
@@ -86,8 +93,10 @@ button,input,select{font:inherit;color:inherit}
 <div id="load"><div><b>스즈카 서킷 3D</b><span id="loadT">3D 모델을 불러오는 중…</span></div></div>
 
 <aside id="side">
- <header>
+ <button id="grab" aria-label="좌석 패널 올리기·내리기" aria-expanded="true"><span></span></button>
+ <header id="sheetHead">
   <h1>스즈카 서킷 <i>좌석 시야</i> 3D</h1>
+  <div id="mini">위아래로 끌어서 패널 크기 조절</div>
   <p>좌석을 고르면 그 자리 눈높이로 이동합니다. ◀ ▶ 버튼(또는 A·D 키)으로 옆자리로 옮기고, 드래그로 둘러보세요.</p>
  </header>
  <div id="list"></div>
@@ -823,8 +832,20 @@ const $=id=>document.getElementById(id);
 $('list').innerHTML=SEATS.map(g=>`<div class="grp"><h3>${g.g}</h3><div class="chips">${g.items.map(a=>`<button class="chip" data-id="${a.id}" aria-pressed="false"><span style="background:${stOf(a.st).col}"></span>${a.id}${a.ga?' <small>자유석</small>':''}</button>`).join('')}</div></div>`).join('');
 $('list').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)goSeat(b.dataset.id);});
 function markSel(){for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',cur&&b.dataset.id===cur.id?'true':'false');}
+// mobile bottom sheet: drag the handle/header up or down, tap to fold/unfold; snaps to folded / half / tall
+const sheet={i:1};
+function sheetStops(){const side=$('side');const fold=$('grab').offsetHeight+$('sheetHead').offsetHeight+2;return [fold,Math.round(innerHeight*.46),Math.round(innerHeight*.82)];}
+function setSheet(h,anim=true){const side=$('side');side.classList.toggle('drag',!anim);document.documentElement.style.setProperty('--sheet',h+'px');$('grab').setAttribute('aria-expanded',h>sheetStops()[0]+10?'true':'false');}
+function snapSheet(i){sheet.i=Math.max(0,Math.min(2,i));setSheet(sheetStops()[sheet.i]);}
+{let st=null;const down=e=>{if(innerWidth>700)return;st={y:e.clientY,h:$('side').offsetHeight,moved:false,id:e.pointerId};e.currentTarget.setPointerCapture(e.pointerId);};
+ const move=e=>{if(!st||e.pointerId!==st.id)return;const dy=e.clientY-st.y;if(Math.abs(dy)>6)st.moved=true;if(!st.moved)return;const S=sheetStops();setSheet(Math.max(S[0],Math.min(S[2],st.h-dy)),false);};
+ const up=e=>{if(!st||e.pointerId!==st.id)return;const S=sheetStops();if(st.moved){const h=$('side').offsetHeight;let bi=0;S.forEach((v,k)=>{if(Math.abs(v-h)<Math.abs(S[bi]-h))bi=k;});snapSheet(bi);}else snapSheet(sheet.i===0?1:0);st=null;};
+ for(const el of [$('grab'),$('sheetHead')]){el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);}
+ $('grab').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();snapSheet(sheet.i===0?1:0);}});
+ addEventListener('resize',()=>{if(innerWidth<=700)snapSheet(sheet.i);});}
+function setMini(t){const m=$('mini');if(m)m.textContent=t;}
 function renderCard(){const c=$('card');
- if(!cur){c.innerHTML=`<h2>전체 보기</h2><div class="where">5.807km · 8자 레이아웃 · 18개 코너</div><p>드래그로 회전, 휠로 확대합니다. 관람석(색깔 블록)을 누르거나 위 목록에서 좌석을 고르면 그 자리 시점으로 이동합니다.</p>`;return;}
+ if(!cur){setMini('전체 보기 — 끌어서 패널 크기 조절');c.innerHTML=`<h2>전체 보기</h2><div class="where">5.807km · 8자 레이아웃 · 18개 코너</div><p>드래그로 회전, 휠로 확대합니다. 관람석(색깔 블록)을 누르거나 위 목록에서 좌석을 고르면 그 자리 시점으로 이동합니다.</p>`;return;}
  const s=stOf(cur.st);const v=Math.round(T.v[wrap(s.look)]*3.6);
  c.innerHTML=`<h2>${cur.id} ${cur.ga?'자유석':'석'}</h2><div class="where">${cur.where}</div><p>${cur.d}</p>
  <div class="stat"><div><b>약 ${v} km/h</b>앞 차량 속도(추정)</div><div><b id="hS">—</b>눈높이(코스 대비)</div><div><b id="lS">—</b>블록 안 위치</div></div>
@@ -859,6 +880,7 @@ function syncSliders(){if(!cur)return;const s=stOf(cur.st);const z=$('zoomR');if
  const hS=$('hS');if(hS)hS.textContent=Math.round(p.y-T.z[wrap(s.c)])+' m';
  const m=Math.round(latF*faceSign(s)*halfOf(s)*STEP);const lS=$('lS');if(lS)lS.textContent=m===0?'중앙':(m>0?`오른쪽 ${m} m`:`왼쪽 ${-m} m`);
  if(!cur.ga&&$('curS')){const c=curSeatNo();const L_=bLetter(s,cur.t,c.b);const code=`${L_}-${c.row}-${c.num}`;
+  setMini(`${cur.id} · ${L_}블록 ${c.row}열 ${c.num}번 — 끌어서 패널 조절`);
   $('curS').textContent=`지금 자리: ${areaOf(s,cur.t,c.b,c.row)} 구역 · ${L_}블록 ${c.row}열 ${c.num}번 (좌석 코드 ${code}) · 블록 순서·열 수는 공식 좌석표 기준, 블록 폭·좌석 수는 추정`;
   const bs=$('blkS'),rs=$('rowS'),ns=$('numS');const busy=[bs,rs,ns].includes(document.activeElement);
   if(bs&&!busy&&(+bs.value!==c.b||+rs.value!==c.row)){bs.value=c.b;rs.value=c.row;fillNums(c.b,c.row,c.num);}
@@ -914,7 +936,7 @@ function frame(){const dt=Math.min(.05,clock.getDelta());
 function fromHash(){const m=location.hash.match(/^#seat-(.+?)(?:-b([A-Z]{1,2})-r(\d+)-n(\d+))?$/);if(m){const id=decodeURIComponent(m[1]);const s=ALL.find(a=>a.id.toLowerCase()===id);if(s){goSeat(s.id,false);if(m[2]&&!s.ga){pickSeat(Math.max(0,tierSpec(stOf(s.st),s.t).L.indexOf(m[2])),+m[3],+m[4]);renderCard();}return true;}}return false;}
 addEventListener('hashchange',()=>{if(!fromHash()&&mode==='seat'&&!location.hash)overview();});
 if(!fromHash())overview(false);
-setUI();renderCard();frame();
+setUI();renderCard();if(cur&&cur.ga)setMini(`${cur.id} 자유석 — 끌어서 패널 조절`);if(innerWidth<=700)snapSheet(1);frame();
 $('load').classList.add('done');
 window.__ok=true;
 }
