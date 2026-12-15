@@ -224,16 +224,19 @@ const ST=[
  {id:'D6',c:361,len:40,side:1,gap:67,col:'#5fae82',look:L.RB,tiers:[{rows:10,rd:.85,rh:.5}],lift0:15},
  {id:'E',c:400,len:120,side:1,gap:24,col:'#7d57b8',look:L.RB,tiers:[{rows:17,rd:.9,rh:.5}]},
  {id:'DG',c:520,len:80,side:1,gap:22,win:8,col:'#7a9a4a',look:515,tiers:[{rows:10,rd:2,rh:.4}],ga:1},
+ {id:'G5',c:589,len:36,side:-1,gap:20,win:8,col:'#e08a3e',look:600,tiers:[{rows:10,rd:.85,rh:.45}],y2026:1},
  {id:'G2',areas:['G-2'],c:612,len:110,side:-1,gap:20,win:8,col:'#cc6a1e',look:600,tiers:[{rows:12,rd:.85,rh:.45}]},
  {id:'H',c:655,len:70,side:-1,gap:18,win:8,col:'#1e93a8',look:645,tiers:[{rows:12,rd:.85,rh:.45}]},
  {id:'I',areas:['I-1','I-2','I-3','I-4','I-5','I-6'],blocks:12,c:705,len:140,side:-1,gap:22,win:6,col:'#b9547a',look:690,tiers:[{rows:12,rd:.85,rh:.58}],lift0:2.6},
  {id:'J',c:770,len:100,side:1,gap:14,win:8,col:'#7a9a4a',look:770,tiers:[{rows:3,rd:2,rh:.35}],ga:1},
- {id:'M',c:944,len:150,side:-1,gap:28,win:8,col:'#7a9a4a',look:944,tiers:[{rows:11,rd:2,rh:.4}],ga:1},
- {id:'O',c:1125,len:90,side:-1,gap:22,col:'#a3478f',look:1110,tiers:[{rows:25,rd:.85,rh:.45}]},
+ {id:'M',c:944,len:150,side:-1,gap:28,win:8,col:'#8a6fc4',look:944,tiers:[{rows:12,rd:.85,rh:.45}],y2026:1},
+ {id:'O',c:1125,len:90,side:-1,gap:22,col:'#a3478f',look:1110,tiers:[{rows:12,rd:.85,rh:.45},{rows:13,rd:.85,rh:.5,lift:1.5}],y2026:1},
+ {id:'G3',c:1226,len:34,side:1,gap:24,col:'#e08a3e',look:1235,tiers:[{rows:12,rd:.85,rh:.45}]},
  {id:'G1',areas:['G-1'],c:1248,len:90,side:1,gap:24,col:'#cc6a1e',look:1235,tiers:[{rows:28,rd:.85,rh:.45}]},
- {id:'P',c:1285,len:62,side:1,gap:20,win:10,col:'#c2457d',look:1275,tiers:[{rows:16,rd:.85,rh:.45}]},
+ {id:'G4',c:1266,len:22,side:1,gap:24,col:'#e08a3e',look:1250,tiers:[{rows:12,rd:.85,rh:.45}]},
+ {id:'P',c:1285,len:62,side:1,gap:20,win:10,col:'#c2457d',look:1275,tiers:[{rows:16,rd:.85,rh:.45}],y2026:1},
  {id:'Q2',win:28,c:1314,len:120,side:1,gap:22,col:'#2f68b8',look:L.CHI,tiers:[{rows:15,rd:.9,rh:.6}],lift0:8},
- {id:'Q1',c:1345,len:60,side:1,gap:20,col:'#3a86d5',look:1325,tiers:[{rows:12,rd:.85,rh:.45}]},
+ {id:'Q1',c:1345,len:60,side:1,gap:20,col:'#3a86d5',look:1325,tiers:[{rows:12,rd:.85,rh:.45}],y2026:1},
  {id:'R',c:1376,len:100,side:1,gap:20,col:'#ad4236',look:1360,tiers:[{rows:19,rd:.85,rh:.5}]},
 ];
 const SEATS=[
@@ -254,14 +257,18 @@ const SEATS=[
   {id:'E',st:'E',t:0,where:'역뱅크 ~ NIPPO 코너 (T7) 안쪽',d:'역뱅크와 NIPPO 코너 사이 안쪽에서 두 구간을 함께 보는 자리입니다.',url:'seat_e.html'}]},
  {g:'서쪽 구역',items:[
   {id:'데그너',st:'DG',t:0,where:'데그너 커브 · 관람 구역',d:'데그너 커브 바깥의 서쪽 지역권 관람 구역입니다.',url:'west_seat.html',ga:1},
+  {id:'G-5',st:'G5',t:0,where:'G-5 (가설) · 오버패스 쪽',d:'2026년에 다시 설치된 입체교차 쪽 가설석입니다(2023년 이후 처음). G-2 앞쪽에서 오버패스 밑을 빠져나오는 차를 봅니다. 정확한 도면이 없어 위치는 대략입니다.',url:'seat_g.html'},
   {id:'G 오버패스',st:'G2',t:0,where:'G-2 · 오버패스 (T9~T10) 아래',d:'입체교차 밑을 빠져나와 110R로 향하는 구간을 보는 G석 블록입니다.',url:'seat_g.html'},
   {id:'H',st:'H',t:0,where:'110R (T10)',d:'헤어핀으로 향하는 110R 바깥쪽 자리입니다.',url:'seat_h.html'},
   {id:'I',st:'I',t:0,where:'NISSIN BRAKE 헤어핀 (T11)',d:'가장 느린 코너. 헤어핀 탈출부터 200R로 올라가는 구간을 따라 놓여 있습니다.',url:'seat_i.html'},
   {id:'J',st:'J',t:0,where:'200R (T12) · 서쪽 자유석',d:'200R과 서쪽 스트레이트 사이의 잔디 자유석 구역입니다.',url:'west_seat.html',ga:1},
-  {id:'스푼',st:'M',t:0,where:'스푼 커브 · 서쪽 자유석 (L·M·N)',d:'스푼 커브 바깥을 감싸는 잔디 자유석 구역입니다.',url:'west_seat.html',ga:1},
-  {id:'O',st:'O',t:0,where:'서쪽 스트레이트',d:'스푼을 빠져나와 최고 속도로 달리는 서쪽(백) 스트레이트 옆 자리입니다.',url:''}]},
+  {id:'M',st:'M',t:0,where:'M-1·M-2·M-3 (가설) · 스푼 커브 (T14)',d:'2026년에 2014년 이후 처음 다시 설치된 스푼 커브 가설 지정석입니다. 스푼 입구부터 출구까지 바깥쪽을 따라 놓여 있습니다.',url:'seat_m.html'},
+  {id:'O 아래층',st:'O',t:0,where:'O-1·O-2 아래층 (가설) · 서쪽 스트레이트',d:'2026년에 다시 설치된 가설석(2023년 이후). 스푼을 빠져나와 최고 속도로 달리는 서쪽 스트레이트 옆입니다.',url:'seat_o.html'},
+  {id:'O 위층',st:'O',t:1,where:'O-1·O-2 위층 (가설) · 서쪽 스트레이트',d:'O석 위층. 스푼 출구와 서쪽 스트레이트를 더 높은 곳에서 봅니다.',url:'seat_o.html'}]},
  {g:'130R · 시케인 · 파이널',items:[
   {id:'G 130R',st:'G1',t:0,where:'G-1 · 130R (T15)',d:'서쪽 스트레이트에서 초고속으로 들어가는 130R을 보는 G석 블록입니다.',url:'seat_g.html'},
+  {id:'G-3',st:'G3',t:0,where:'G-3 (가설) · 130R 쪽',d:'130R 쪽 가설석입니다. G-1 상설석 바로 앞(서쪽 스트레이트 쪽)에 있습니다. 위치는 대략입니다.',url:'seat_g.html'},
+  {id:'G-4',st:'G4',t:0,where:'G-4 (가설) · 130R 쪽',d:'130R 쪽 가설석입니다. 2026년에 좌석 수가 늘었습니다. G-1 뒤 시케인 쪽에 있으며 위치는 대략입니다.',url:'seat_g.html'},
   {id:'P',st:'P',t:0,where:'130R 출구 ~ 시케인 진입',d:'130R을 빠져나와 아스테모 시케인으로 브레이킹하는 구간 옆 자리입니다.',url:''},
   {id:'Q2',st:'Q2',t:0,where:'아스테모 시케인 출구 쪽 (높은 스탠드)',d:'높은 곳에 있는 스탠드. 시케인과 파이널 코너를 파노라마로 내려다봅니다.',url:'seat_q2.html'},
   {id:'Q1',st:'Q1',t:0,where:'시케인 → 파이널 코너',d:'시케인을 빠져나와 파이널 코너로 향하는 구간 바깥 자리입니다.',url:'seat_q1.html'},
@@ -536,7 +543,8 @@ const BLK={
  D6:[{L:rng('A','D'),area:()=>'D-6 (가설)'}],D78:[{L:rng('A','H'),sec:[4,4],area:b=>b<4?'D-7 (가설)':'D-8 (가설)'}],
  E:[{L:rng('A','R'),area:()=>'E-1'}],G2:[{L:rng('A','M'),area:()=>'G-2'}],H:[{L:rng('A','E'),area:()=>'H'}],
  I:[{L:[...rng('AA','AH'),...rng('A','J'),...rng('AI','AL')],sec:[8,10,4],area:b=>b<4?'I-2':b<8?'I-3':b<18?'I-1':b<20?'I-4':b<21?'I-5':'I-6'}],
- O:[{L:rng('A','N'),area:()=>'O'}],G1:[{L:rng('AA','AM'),area:()=>'G-1'}],
+ O:[{L:rng('A','N'),sec:[7,7],area:b=>b<7?'O-1 아래층':'O-2 아래층'},{L:rng('A','N'),sec:[7,7],area:b=>b<7?'O-1 위층':'O-2 위층'}],
+ M:[{L:rng('A','R'),sec:[6,6,6],area:b=>'M-'+(1+Math.floor(b/6))}],G3:[{L:rng('A','C'),area:()=>'G-3 (가설)'}],G4:[{L:rng('A','B'),area:()=>'G-4 (가설)'}],G5:[{L:rng('A','C'),area:()=>'G-5 (가설)'}],G1:[{L:rng('AA','AM'),area:()=>'G-1'}],
  Q2:[{L:rng('A','U'),area:()=>'Q2'}],Q1:[{L:rng('A','J'),area:()=>'Q1-1'}],R:[{L:rng('A','L'),area:()=>'R'}],S:[{L:rng('A','I'),area:()=>'S'}],
 };
 const tierSpec=(s,t)=>(BLK[s.id]&&BLK[s.id][t])||{L:rng('A',String.fromCharCode(64+Math.max(2,Math.round(s.len/14)))),area:()=>s.id};
@@ -928,7 +936,7 @@ addEventListener('blur',()=>{keys.clear();moveDir=0;});
 
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
-$('list').innerHTML=SEATS.map(g=>`<div class="grp"><h3>${g.g}</h3><div class="chips">${g.items.map(a=>`<button class="chip" data-id="${a.id}" aria-pressed="false"><span style="background:${stOf(a.st).col}"></span>${a.id}${a.ga?' <small>자유석</small>':''}${stOf(a.st).y2027?' <small>2027 신설</small>':''}</button>`).join('')}</div></div>`).join('');
+$('list').innerHTML=SEATS.map(g=>`<div class="grp"><h3>${g.g}</h3><div class="chips">${g.items.map(a=>`<button class="chip" data-id="${a.id}" aria-pressed="false"><span style="background:${stOf(a.st).col}"></span>${a.id}${a.ga?' <small>자유석</small>':''}${stOf(a.st).y2027?' <small>2027 신설</small>':stOf(a.st).y2026?' <small>2026 신설</small>':''}</button>`).join('')}</div></div>`).join('');
 $('list').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)goSeat(b.dataset.id);});
 function markSel(){for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',cur&&b.dataset.id===cur.id?'true':'false');}
 // mobile bottom sheet: drag the handle/header up or down, tap to fold/unfold; snaps to folded / half / tall
