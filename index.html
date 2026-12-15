@@ -224,7 +224,7 @@ const ST=[
  {id:'G2',areas:['G-2'],c:612,len:110,side:-1,gap:20,win:8,col:'#cc6a1e',look:600,tiers:[{rows:12,rd:.85,rh:.45}]},
  {id:'H',c:655,len:70,side:-1,gap:18,win:8,col:'#1e93a8',look:645,tiers:[{rows:12,rd:.85,rh:.45}]},
  {id:'I',areas:['I-1','I-2','I-3','I-4','I-5','I-6'],blocks:12,c:705,len:140,side:-1,gap:22,win:6,col:'#b9547a',look:690,tiers:[{rows:12,rd:.85,rh:.58}],lift0:2.6},
- {id:'J',c:770,len:100,side:1,gap:14,win:8,col:'#7a9a4a',look:770,tiers:[{rows:5,rd:2,rh:.35}],ga:1},
+ {id:'J',c:770,len:100,side:1,gap:14,win:8,col:'#7a9a4a',look:770,tiers:[{rows:3,rd:2,rh:.35}],ga:1},
  {id:'M',c:944,len:150,side:-1,gap:28,win:8,col:'#7a9a4a',look:944,tiers:[{rows:11,rd:2,rh:.4}],ga:1},
  {id:'O',c:1125,len:90,side:-1,gap:22,col:'#a3478f',look:1110,tiers:[{rows:25,rd:.85,rh:.45}]},
  {id:'G1',areas:['G-1'],c:1248,len:90,side:1,gap:24,col:'#cc6a1e',look:1235,tiers:[{rows:28,rd:.85,rh:.45}]},
@@ -365,7 +365,7 @@ function ribbon(a,b,dy,inc,mat,o={}){const A=num(a),B=num(b),pos=[],uv=[],cl=[],
 function band(off,y0,y1,inc,mat,o={}){const F=num(off),pos=[],uv=[];const us=o.us||4,vr=o.vr||1;
  for(let k=o.from??0;k<(o.to??n);k++){const i=wrap(k),j=wrap(k+1);if(!inc(i)||!inc(j))continue;
   const v=[at(i,F(i),y0),at(i,F(i),y1),at(j,F(j),y0),at(j,F(j),y1)];const q=[[k*STEP/us,0],[k*STEP/us,vr],[(k+1)*STEP/us,0],[(k+1)*STEP/us,vr]];
-  for(const t of [0,2,1,1,2,3]){pos.push(v[t].x,v[t].y,v[t].z);uv.push(...q[t]);}}
+  for(const t of (o.flip?[0,1,2,1,3,2]:[0,2,1,1,2,3])){pos.push(v[t].x,v[t].y,v[t].z);uv.push(...q[t]);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
  const m=new THREE.Mesh(g,mat);m.castShadow=!!o.cast;m.receiveShadow=true;scene.add(m);return m;}
 const mAsph=new THREE.MeshStandardMaterial({map:tAsph,roughness:.88,color:'#d8d8d8'});
@@ -396,7 +396,7 @@ const tTec=tex(256,64,(x,w,h)=>{const C=['#1d4fa8','#d8262d','#f2f2f2'];for(let 
 const mTec=new THREE.MeshStandardMaterial({map:tTec,roughness:.55,side:THREE.DoubleSide});
 const tAds=tex(2048,96,(x,w,h)=>{const P=[['#c8102e','#fff'],['#0b2f6b','#fff'],['#111','#f2c200'],['#f2f2f2','#c8102e'],['#00843d','#fff'],['#1a1a1a','#fff']];const W=['SUZUKA','JAPAN','RACING','GRAND PRIX','2026','SUZUKA'];
  for(let k=0;k<8;k++){const [b,f]=P[k%P.length];x.fillStyle=b;x.fillRect(k*256,0,256,h);x.fillStyle=f;x.font='900 46px "Noto Sans KR",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(W[k%W.length],k*256+128,h/2+2);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(k*256+254,0,2,h);}});
-const mAds=new THREE.MeshStandardMaterial({map:tAds,roughness:.5,side:THREE.DoubleSide});
+const mAds=new THREE.MeshStandardMaterial({map:tAds,roughness:.5});
 const mArm=new THREE.MeshStandardMaterial({map:tArmco,metalness:.55,roughness:.42,side:THREE.DoubleSide});
 const mTyre=new THREE.MeshStandardMaterial({map:tTyre,roughness:.9,side:THREE.DoubleSide});
 const mWall=new THREE.MeshStandardMaterial({map:tConc,roughness:.9,side:THREE.DoubleSide});
@@ -404,7 +404,7 @@ const mFence=new THREE.MeshStandardMaterial({map:tFence,transparent:true,depthWr
 for(const s of [1,-1]){const off=i=>s*bOff(i,s);const g=s>0?gl:gr;
  band(off,.05,1.05,i=>!isBr(i)&&g[i]>.5,mTyre,{us:2});
  band(i=>s*(bOff(i,s)-.75),0,1.05,i=>!isBr(i)&&g[i]>.6,mTec,{us:3});
- band(i=>s*(bOff(i,s)+.35),.95,1.95,i=>!isBr(i)&&g[i]<=.5&&!(s<0&&inPit(i))&&Math.floor(i/18)%3!==2,mAds,{us:24});
+ {const inc=i=>!isBr(i)&&g[i]<=.5&&!(s<0&&inPit(i))&&Math.floor(i/18)%3!==2;band(i=>s*(bOff(i,s)+.35),.95,1.95,inc,mAds,{us:24});band(i=>s*(bOff(i,s)+.37),.95,1.95,inc,mAds,{us:-24,flip:1});}
  band(off,.3,.85,i=>!isBr(i)&&g[i]<=.5&&!(s<0&&inPit(i)),mArm,{us:4});
  band(off,0,1.2,i=>s<0&&inPit(i),mWall,{us:4});
  const fm=band(off,1.1,4.6,i=>!isBr(i),mFence,{us:.32,vr:3.5/.32});fm.renderOrder=2;}
@@ -481,8 +481,15 @@ function profile(s){let d=s.gap,h=1.1+(s.lift0||0);const pts=[[d,-6],[d,h]];cons
  pts.push([d+.6,h],[d+.6,h+1.1],[d+.9,h+1.1],[d+.9,-6]);return {pts,rows,depth:d,top:h};}
 const mStand=new THREE.MeshStandardMaterial({map:tConc,vertexColors:true,roughness:.9,side:THREE.DoubleSide});
 const mStandGA=new THREE.MeshStandardMaterial({map:tGrass,vertexColors:true,roughness:1,side:THREE.DoubleSide});
+const mSvc=new THREE.MeshStandardMaterial({map:tAsph,color:'#a9aba6',roughness:.9});
+const mSpec=new THREE.MeshStandardMaterial({map:tFence,transparent:true,depthWrite:false,side:THREE.DoubleSide,roughness:.6,metalness:.3});
 for(const s of ST){
+ // real circuits: barrier -> debris fence -> marshal/service road -> spectator fence -> stand.
+ // Set each stand back from the furthest barrier along its length (9 m clearance, 4 m for grass banks).
+ {const h0=Math.round(s.len/2/STEP);let mx=0;for(let i=s.c-h0;i<=s.c+h0;i++)mx=Math.max(mx,bOff(wrap(i),s.side));s.bar=mx;s.gap=Math.max(s.gap,Math.ceil(mx+(s.ga?4:9)));}
  const pr=profile(s);s.pr=pr;const half=Math.round(s.len/2/STEP);s.i0=s.c-half;s.i1=s.c+half;const w=s.win||12;
+ if(!s.ga){const sd=s.side;groundRibbon(i=>sd>0?bOff(i,1)+1.4:-(bOff(i,-1)+4.8),i=>sd>0?bOff(i,1)+4.8:-(bOff(i,-1)+1.4),()=>1,mSvc,{from:s.i0-4,to:s.i1+4,us:8,dy:.09});
+  const fm=band(()=>sd*(s.gap-1.6),0,2.4,()=>1,mSpec,{from:s.i0,to:s.i1,us:.32,vr:2.4/.32});fm.renderOrder=2;}
  const base=i=>T.z[wrap(i)]+.2;const W=(i,d,h)=>{const p=sAt(i,s.side*d,w);p.y=base(i)+h;return p;};
  const pos=[],cl=[],uv=[];const cT=new THREE.Color(s.ga?'#dfe6cf':'#e6e4de'),cR=new THREE.Color(s.ga?'#c4cdb2':'#a9a7a1'),cB=new THREE.Color('#9c9a94');
  const push=(v,q,C,ord)=>{for(const t of ord){pos.push(v[t].x,v[t].y,v[t].z);uv.push(...q[t]);cl.push(C.r,C.g,C.b);}};
