@@ -218,7 +218,10 @@ const ST=[
  {id:'A2',c:88,len:125,side:1,gap:18,col:'#d9665b',look:L.T1,tiers:[{rows:19,rd:.85,rh:.55}],lift0:2},
  {id:'B',blocks:11,c:149,len:140,side:1,gap:42,win:5,col:'#e0a01c',look:140,tiers:[{rows:9,rd:.85,rh:.45},{rows:22,rd:.85,rh:.55,lift:3}]},
  {id:'C',c:197,len:210,side:1,gap:20,col:'#d01d24',look:175,tiers:[{rows:31,rd:.85,rh:.45}]},
- {id:'D',areas:['D-4','D-5','D-3'],blocks:9,c:325,len:220,side:1,gap:24,col:'#3c8c5a',look:330,tiers:[{rows:22,rd:.9,rh:.5}]},
+ {id:'D78',c:255,len:80,side:1,gap:22,col:'#5fae82',look:250,tiers:[{rows:12,rd:.85,rh:.45}],y2027:1},
+ {id:'D',c:300,len:150,side:1,gap:24,col:'#3c8c5a',look:300,tiers:[{rows:22,rd:.9,rh:.5}]},
+ {id:'D6',c:333,len:60,side:1,gap:24,col:'#5fae82',look:L.RB,tiers:[{rows:12,rd:.85,rh:.45}],y2027:1},
+ {id:'DR',c:360,len:100,side:1,gap:24,col:'#2f7a52',look:L.RB,tiers:[{rows:27,rd:.9,rh:.5}]},
  {id:'E',c:400,len:120,side:1,gap:24,col:'#7d57b8',look:L.RB,tiers:[{rows:17,rd:.9,rh:.5}]},
  {id:'DG',c:520,len:80,side:1,gap:22,win:8,col:'#7a9a4a',look:515,tiers:[{rows:10,rd:2,rh:.4}],ga:1},
  {id:'G2',areas:['G-2'],c:612,len:110,side:-1,gap:20,win:8,col:'#cc6a1e',look:600,tiers:[{rows:12,rd:.85,rh:.45}]},
@@ -244,7 +247,10 @@ const SEATS=[
   {id:'B1',st:'B',t:0,where:'1~2코너 바깥쪽',d:'1·2코너 바깥에서 코너 전체를 감싸듯 보는 자리. 오프닝 랩 혼전을 보기 좋습니다.',url:'seat_b1.html'},
   {id:'B2',st:'B',t:1,where:'1~2코너 바깥쪽',d:'B 구역 위층. 1·2코너와 그 뒤 S자 방향까지 시야가 열립니다.',url:'seat_b2.html'},
   {id:'C',st:'C',t:0,where:'2코너 출구 ~ S자 입구 (T2~T3)',d:'2코너를 빠져나와 S자로 들어가는 구간 바깥을 길게 따라 놓인 응원석. 2026년에는 혼다 응원석입니다.',url:'seat_c.html'},
-  {id:'D',st:'D',t:0,where:'S자 후반 ~ 역뱅크',d:'S자 후반부터 역뱅크로 올라가는 구간 바깥 언덕에 있는 자리입니다.',url:'seat_d.html'},
+  {id:'D-7·8',st:'D78',t:0,where:'D-7·D-8 (가설) · S자 코너 — 2027 신설',d:'2027년 좌석표에 새로 들어간 S자 코너 가설석입니다. 정확한 위치는 공개 자료로 확인되지 않아 추정해서 배치했어요.',url:'seat_d.html'},
+  {id:'D',st:'D',t:0,where:'D-4·D-5 · S자 코너',d:'스즈카의 상징인 S자 연속 코너를 언덕에서 내려다보는 상설석입니다.',url:'seat_d.html'},
+  {id:'D-6',st:'D6',t:0,where:'D-6 (가설) · 역뱅크 — 2027 신설',d:'2027년 좌석표에 새로 들어간 역뱅크 가설석입니다. 정확한 위치는 공개 자료로 확인되지 않아 추정해서 배치했어요.',url:'seat_d.html'},
+  {id:'D 역뱅크',st:'DR',t:0,where:'D-1·D-2·D-3 · 역뱅크',d:'역뱅크 바깥 언덕의 상설석입니다. F1 기간에는 D-1 뒤쪽에 역뱅크 게이트가 생깁니다.',url:'seat_d.html'},
   {id:'E',st:'E',t:0,where:'역뱅크 ~ NIPPO 코너 (T7) 안쪽',d:'역뱅크와 NIPPO 코너 사이 안쪽에서 두 구간을 함께 보는 자리입니다.',url:'seat_e.html'}]},
  {g:'서쪽 구역',items:[
   {id:'데그너',st:'DG',t:0,where:'데그너 커브 · 관람 구역',d:'데그너 커브 바깥의 서쪽 지역권 관람 구역입니다.',url:'west_seat.html',ga:1},
@@ -525,7 +531,9 @@ const BLK={
  A1:[{L:rng('A','O'),area:()=>'A1-1'}],A2:[{L:rng('A','K'),area:()=>'A2'}],
  B:[{L:rng('A','K'),area:()=>'B1'},{L:rng('A','T'),area:b=>'B2-'+(1+Math.floor(b*3/20))}],
  C:[{L:rng('A','V'),sec:[11,11],area:b=>b<11?'C 응원석':'C 상설석'}],
- D:[{L:['A',...rng('AT','AZ'),...rng('BA','BD'),...rng('B','G')],area:b=>['D-4','D-5','D-3'][Math.min(2,Math.floor(b/6))]}],
+ D:[{L:['A',...rng('AT','AZ'),...rng('BA','BD'),...rng('B','G')],sec:[9,9],area:b=>b<9?'D-4':'D-5'}],
+ DR:[{L:[...rng('AA','AS'),...rng('CA','CM')],sec:[10,9,13],area:b=>b<10?'D-1':b<19?'D-2':'D-3'}],
+ D6:[{L:rng('A','F'),area:()=>'D-6 (가설)'}],D78:[{L:rng('A','H'),sec:[4,4],area:b=>b<4?'D-7 (가설)':'D-8 (가설)'}],
  E:[{L:rng('A','R'),area:()=>'E-1'}],G2:[{L:rng('A','M'),area:()=>'G-2'}],H:[{L:rng('A','E'),area:()=>'H'}],
  I:[{L:[...rng('AA','AH'),...rng('A','J'),...rng('AI','AL')],sec:[8,10,4],area:b=>b<4?'I-2':b<8?'I-3':b<18?'I-1':b<20?'I-4':b<21?'I-5':'I-6'}],
  O:[{L:rng('A','N'),area:()=>'O'}],G1:[{L:rng('AA','AM'),area:()=>'G-1'}],
@@ -920,7 +928,7 @@ addEventListener('blur',()=>{keys.clear();moveDir=0;});
 
 // ---------- UI ----------
 const $=id=>document.getElementById(id);
-$('list').innerHTML=SEATS.map(g=>`<div class="grp"><h3>${g.g}</h3><div class="chips">${g.items.map(a=>`<button class="chip" data-id="${a.id}" aria-pressed="false"><span style="background:${stOf(a.st).col}"></span>${a.id}${a.ga?' <small>자유석</small>':''}</button>`).join('')}</div></div>`).join('');
+$('list').innerHTML=SEATS.map(g=>`<div class="grp"><h3>${g.g}</h3><div class="chips">${g.items.map(a=>`<button class="chip" data-id="${a.id}" aria-pressed="false"><span style="background:${stOf(a.st).col}"></span>${a.id}${a.ga?' <small>자유석</small>':''}${stOf(a.st).y2027?' <small>2027 신설</small>':''}</button>`).join('')}</div></div>`).join('');
 $('list').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)goSeat(b.dataset.id);});
 function markSel(){for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',cur&&b.dataset.id===cur.id?'true':'false');}
 // mobile bottom sheet: drag the handle/header up or down, tap to fold/unfold; snaps to folded / half / tall
